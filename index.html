@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dove of Unity – Journey of the UAE Flag</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background-color: black;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+  }
+
+  video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+  }
+
+  .active {
+    opacity: 1;
+  }
+
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.3);
+  }
+
+  .text {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    top: 40%;
+    font-size: 2.5em;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(255,255,255,0.8);
+    animation: fadeIn 3s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .flag {
+    position: absolute;
+    width: 120px;
+    height: 80px;
+    background: linear-gradient(to bottom, #00732f 33%, #fff 33%, #fff 66%, #000 66%);
+    border-left: 20px solid #ff0000;
+    border-radius: 4px;
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: wave 2s infinite ease-in-out;
+  }
+
+  @keyframes wave {
+    0%, 100% { transform: translate(-50%, -50%) rotate(2deg); }
+    50% { transform: translate(-50%, -50%) rotate(-2deg); }
+  }
+
+  .dove {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/3/3a/White_dove_flying.png') no-repeat center/contain;
+    top: 60%;
+    left: -200px;
+    animation: flyAcross 25s linear infinite;
+  }
+
+  @keyframes flyAcross {
+    0% { left: -200px; top: 60%; transform: scale(1); }
+    50% { left: 50%; top: 40%; transform: scale(1.1); }
+    100% { left: 120%; top: 30%; transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+<div class="text" id="sceneText">Sky over Abu Dhabi at sunrise</div>
+<div class="flag"></div>
+<div class="dove"></div>
+
+<!-- Video scenes -->
+<video id="vid1" src="videos/uae.mp4" autoplay muted loop class="active"></video>
+<video id="vid2" src="videos/brazil.mp4" muted loop></video>
+<video id="vid3" src="videos/jordan.mp4" muted loop></video>
+<video id="vid4" src="videos/italy.mp4" muted loop></video>
+<video id="vid5" src="videos/france.mp4" muted loop></video>
+<video id="vid6" src="videos/mexico.mp4" muted loop></video>
+<video id="vid7" src="videos/egypt.mp4" muted loop></video>
+<video id="vid8" src="videos/tunisia.mp4" muted loop></video>
+<video id="vid9" src="videos/usa.mp4" muted loop></video>
+<video id="vid10" src="videos/india.mp4" muted loop></video>
+<video id="vid11" src="videos/ksa.mp4" muted loop></video>
+<video id="vid12" src="videos/oman.mp4" muted loop></video>
+<video id="vid13" src="videos/korea.mp4" muted loop></video>
+<video id="vid14" src="videos/earth.mp4" muted loop></video>
+
+<script>
+  const videos = document.querySelectorAll('video');
+  const textElement = document.getElementById('sceneText');
+  const scenes = [
+    "Sky over Abu Dhabi at sunrise",
+    "Rio de Janeiro skyline",
+    "Petra’s rose-red city",
+    "Venice canals",
+    "Eiffel Tower at dusk",
+    "Mexico City skyline",
+    "Pyramids of Giza",
+    "Sidi Bou Said, Tunisia",
+    "New York skyline at night",
+    "Taj Mahal, India",
+    "Mecca’s Grand Mosque",
+    "Muscat, Oman",
+    "Seoul skyline with cherry blossoms",
+    "Earth from space – Unity in Diversity"
+  ];
+
+  let index = 0;
+
+  function changeScene() {
+    videos.forEach(v => v.classList.remove('active'));
+    videos[index].classList.add('active');
+    textElement.textContent = scenes[index];
+    index = (index + 1) % videos.length;
+  }
+
+  setInterval(changeScene, 10000);
+</script>
+
+</body>
+</html>
